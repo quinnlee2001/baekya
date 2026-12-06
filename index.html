@@ -144,10 +144,12 @@ header.hero .greet{margin:0 auto;text-shadow:0 2px 6px #000}
 .stats b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--lamp);text-shadow:0 0 6px rgba(229,57,31,.6)}
 nav .play a{color:var(--paper);background:var(--lamp);margin:.25rem 0 .25rem .4rem;padding:.35rem .9rem;border:2px solid var(--gold)}
 nav .play a:hover{color:var(--paper);background:#c32c15}
-nav .hub a{display:flex;align-items:center;gap:.35rem;margin:.25rem 0 .25rem .4rem;padding:.35rem .8rem;border:2px solid var(--gold);color:var(--gold)}
-nav .hub a:hover{background:var(--gold);color:var(--carpet-deep)}
-nav .hub svg{flex:none}
-footer a{color:var(--gold);display:inline-block;padding:.7rem .3rem;font-weight:700}
+header.hero{padding-top:3.6rem}
+header.hero .hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--paper);background:rgba(0,0,0,.35)}
+.hub svg{width:17px;height:20px;flex:none}
+header.hero .hub:hover,header.hero .hub:focus-visible{color:var(--carpet-deep);background:var(--gold)}
+footer .hubline{margin:.2rem 0 0}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--gold)}
 
 .scene{display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;border:2px solid var(--ink);margin:0 0 .8rem}
 .filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
@@ -171,7 +173,7 @@ footer a{color:var(--gold);display:inline-block;padding:.7rem .3rem;font-weight:
   .stats li{font-size:.78rem}
   nav a{padding:.4rem .5rem;font-size:.95rem}
   nav .play a{margin:.15rem 0 .3rem .3rem;padding:.2rem .7rem}
-  nav .hub a,nav .play a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;margin:.15rem .2rem .35rem;padding:.2rem .7rem}
+  nav .play a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;margin:.15rem .2rem .35rem;padding:.2rem .7rem}
 }
 .places dd .pic{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border:2px solid var(--ink);margin:.5rem 0 .7rem}
 .start{border:2px solid var(--ink);background:#fbf7ea;padding:1rem 1.2rem;margin:0 0 1.2rem}
@@ -221,6 +223,7 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
 </div>
 
 <header class="hero">
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
   <h1><img src="images/title-logo.webp" alt="세상은 망해도 백야는 영업 중" width="1196" height="483"></h1>
   <div>
     <p class="greet" id="greet">어서 오세요, 백야입니다. 산을 올라오시느라 고생 많으셨습니다. 등록 전에 아래 안내문을 읽어 주십시오.</p>
@@ -236,12 +239,12 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
 <nav aria-label="안내문 목차">
   <ul>
     <li><a href="#world">이곳은</a></li>
+    <li><a href="#factions">집안</a></li>
+    <li><a href="#places">장소</a></li>
     <li><a href="#people">인물</a></li>
     <li><a href="#register">등록</a></li>
     <li><a href="#numbers">숫자</a></li>
-    <li><a href="#places">장소</a></li>
     <li><a href="#guide">이용 안내</a></li>
-    <li class="hub"><a href="https://quinnlee2001.github.io/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 21V4.5L14 3v18M14 5h5v16M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="12.5" r="1.2" fill="currentColor"/></svg>다른 이야기 보기</a></li>
     <li class="play"><a href="https://crack.wrtn.ai/detail/6b07ddc1c602ed0b2f11a31c" target="_blank" rel="noopener">크랙에서 플레이</a></li>
   </ul>
 </nav>
@@ -274,7 +277,10 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     <li><b>산적.</b> 대개 칩을 잃은 전 손님들입니다. 통행세로 식량과 약을 받습니다.</li>
   </ul>
 
-  <h3>네 집안이 쥔 것과 바라는 것</h3>
+</section>
+
+<section class="sheet world" id="factions">
+  <h2>네 집안이 쥔 것과 바라는 것</h2>
   <div class="fac">
     <div style="--c:var(--house)"><h4>하우스</h4><p>칩과 전기, 그리고 산에서 유일하게 불 켜진 건물을 쥐고 있습니다. 바라는 것은 지금 그대로의 질서입니다. 폭력은 보안실을 거쳐 조용히 씁니다.</p></div>
     <div style="--c:var(--union)"><h4>갱도 조합</h4><p>갱도와 굴 아래의 길을 쥐고 있습니다. 바라는 것은 이 산의 주인으로 인정받는 것입니다. 안에서는 하우스와 지금처럼 지내려는 장로들과, 백야를 무릎 꿇리려는 강경파가 갈립니다.</p></div>
@@ -287,6 +293,30 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
   <p>고객님은 어느 집안에도 속하지 않은 채 등록합니다. 신규라면 산 밖에서 막 올라온 외지인이고, 갱신이라면 이 산에서 살아온 사람입니다.</p>
   <p>네 집안은 저마다 바깥 사람의 손이 필요합니다. 누구의 일을 받을지, 누구의 편에 설지, 아무 편에도 서지 않을지는 고객님이 정합니다.</p>
   <p>산은 고객님을 기다려 주지 않습니다. 전기 배급은 또 줄었고, 가짜 칩이 플로어에 돌고, 강경파가 갱구에서 사람을 모으고, 검문은 길어졌습니다.</p>
+</section>
+
+<section class="sheet" id="places">
+  <h2>다니실 곳</h2>
+  <p>산을 위에서 아래로 잘라 본 그림입니다. 칸을 누르면 안내가 나옵니다.</p>
+  <div class="mount" role="group" aria-label="산의 단면">
+    <div class="cap">13층 위<small>안내해 드리지 않습니다</small></div>
+    <button type="button" class="lv" style="--w:36%;--c:var(--house)"><small>능선 위</small>VIP층 (13층)</button>
+    <button type="button" class="lv" style="--w:48%;--c:var(--house)"><small>능선 위</small>백야 플로어</button>
+    <button type="button" class="lv" style="--w:60%;--c:var(--army)"><small>고갯길</small>두문동재 검문소</button>
+    <button type="button" class="lv" style="--w:74%;--c:var(--pawn)"><small>산 아래</small>전당포 골목</button>
+    <button type="button" class="lv" style="--w:88%;--c:var(--faded)"><small>산 아래</small>사택촌</button>
+    <button type="button" class="lv" style="--w:100%;--c:var(--union)"><small>갱구</small>650갱</button>
+    <button type="button" class="lv under" style="--w:100%;--c:#120805"><small>지하</small>심부 갱도</button>
+  </div>
+  <dl class="places" aria-live="polite">
+    <dt>VIP층 (13층)</dt><dd><img class="pic" src="images/places/vip.webp" alt="" width="800" height="400" loading="lazy">초대장이 있어야 승강기가 섭니다. 칩 대신 땅문서와 총과 사람의 약속이 오가고, 호스트가 누가 무엇을 잃었는지 전부 기억합니다. 그 위층은 안내해 드리지 않습니다. 계단은 없고 인터폰만 있습니다.<i>자주 보이는 사람: 윤세라, 마경천의 쪽지</i></dd>
+    <dt>백야 플로어</dt><dd><img class="pic" src="images/places/floor.webp" alt="" width="800" height="400" loading="lazy">닳은 붉은 카펫, 절반만 켜지는 샹들리에, 슬롯머신과 테이블. 무대에서는 악단이 트로트를 켜고 칩 교환소 앞에는 늘 줄이 있습니다. 창문과 시계가 없습니다. 처음 발을 딛는 곳입니다.<i>자주 보이는 사람: 서도윤, 한채린, 구태희</i></dd>
+    <dt>두문동재 검문소</dt><dd><img class="pic" src="images/places/gate.webp" alt="" width="800" height="400" loading="lazy">정선과 태백을 잇는 고갯마루의 연대 초소. 컨테이너 막사 둘, 모래주머니, 기관총 하나, 배고픈 병사들. 짐 검사를 하고 통행세로 대개 식량을 받습니다. 산을 드나들려면 지나야 합니다.<i>자주 보이는 사람: 곽정호, 차은석, 민가온</i></dd>
+    <dt>전당포 골목 (사북 읍내)</dt><dd><img class="pic" src="images/places/alley.webp" alt="" width="800" height="400" loading="lazy">전당포 서른여 곳이 간판을 맞댄 읍내 중심가. 간판마다 '친절 상담', '당일 대출', '가족 같은 이자'. 물건은 감정대에서 값이 매겨지고, 값이 모자라면 노동이 담보가 됩니다. 약관은 길고 글씨는 작습니다. 가장 큰 삼층 건물이 연합 수장의 '대왕전당'입니다.<i>자주 보이는 사람: 왕미령, 진서하, 백건우</i></dd>
+    <dt>사택촌</dt><dd><img class="pic" src="images/places/village.webp" alt="" width="800" height="400" loading="lazy">백야 아래 비탈의 옛 탄광 사택. 슬레이트 지붕 연립이 계단처럼 늘어섰고 칩 없는 사람들이 삽니다. 전기는 저녁에만 시간제로 들어옵니다. 공동 수도와 배급소 앞에서 소문이 돌고, 밤이면 평상에서 아코디언 소리가 납니다.<i>자주 보이는 사람: 봉춘삼</i></dd>
+    <dt>갱도 입구 '650갱'</dt><dd><img class="pic" src="images/places/mine.webp" alt="" width="800" height="400" loading="lazy">해발 650미터의 옛 갱구이자 갱도 조합의 정문. 옛 탈의실과 목욕탕이 본부와 식당이 되었고, 입구 칠판에 그날의 작업조와 '무재해 0일째'가 적혀 있습니다. 지상 사람은 앞마당까지만 들어오고, 안쪽은 조합원이 함께 가야 합니다.<i>자주 보이는 사람: 배순덕, 강무진, 탁이랑, 유한결</i></dd>
+    <dt>심부 갱도</dt><dd><img class="pic" src="images/places/deep.webp" alt="" width="800" height="400" loading="lazy">허락받은 사람만 내려갑니다. 허락 없이 내려간 사람은 조합 전체의 적이 됩니다. 안내해 드릴 내용이 없습니다.</dd>
+  </dl>
 </section>
 
 <section class="sheet" id="people">
@@ -435,30 +465,6 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
   <p class="note">결말 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
 </section>
 
-<section class="sheet" id="places">
-  <h2>다니실 곳</h2>
-  <p>산을 위에서 아래로 잘라 본 그림입니다. 칸을 누르면 안내가 나옵니다.</p>
-  <div class="mount" role="group" aria-label="산의 단면">
-    <div class="cap">13층 위<small>안내해 드리지 않습니다</small></div>
-    <button type="button" class="lv" style="--w:36%;--c:var(--house)"><small>능선 위</small>VIP층 (13층)</button>
-    <button type="button" class="lv" style="--w:48%;--c:var(--house)"><small>능선 위</small>백야 플로어</button>
-    <button type="button" class="lv" style="--w:60%;--c:var(--army)"><small>고갯길</small>두문동재 검문소</button>
-    <button type="button" class="lv" style="--w:74%;--c:var(--pawn)"><small>산 아래</small>전당포 골목</button>
-    <button type="button" class="lv" style="--w:88%;--c:var(--faded)"><small>산 아래</small>사택촌</button>
-    <button type="button" class="lv" style="--w:100%;--c:var(--union)"><small>갱구</small>650갱</button>
-    <button type="button" class="lv under" style="--w:100%;--c:#120805"><small>지하</small>심부 갱도</button>
-  </div>
-  <dl class="places" aria-live="polite">
-    <dt>VIP층 (13층)</dt><dd><img class="pic" src="images/places/vip.webp" alt="" width="800" height="400" loading="lazy">초대장이 있어야 승강기가 섭니다. 칩 대신 땅문서와 총과 사람의 약속이 오가고, 호스트가 누가 무엇을 잃었는지 전부 기억합니다. 그 위층은 안내해 드리지 않습니다. 계단은 없고 인터폰만 있습니다.<i>자주 보이는 사람: 윤세라, 마경천의 쪽지</i></dd>
-    <dt>백야 플로어</dt><dd><img class="pic" src="images/places/floor.webp" alt="" width="800" height="400" loading="lazy">닳은 붉은 카펫, 절반만 켜지는 샹들리에, 슬롯머신과 테이블. 무대에서는 악단이 트로트를 켜고 칩 교환소 앞에는 늘 줄이 있습니다. 창문과 시계가 없습니다. 처음 발을 딛는 곳입니다.<i>자주 보이는 사람: 서도윤, 한채린, 구태희</i></dd>
-    <dt>두문동재 검문소</dt><dd><img class="pic" src="images/places/gate.webp" alt="" width="800" height="400" loading="lazy">정선과 태백을 잇는 고갯마루의 연대 초소. 컨테이너 막사 둘, 모래주머니, 기관총 하나, 배고픈 병사들. 짐 검사를 하고 통행세로 대개 식량을 받습니다. 산을 드나들려면 지나야 합니다.<i>자주 보이는 사람: 곽정호, 차은석, 민가온</i></dd>
-    <dt>전당포 골목 (사북 읍내)</dt><dd><img class="pic" src="images/places/alley.webp" alt="" width="800" height="400" loading="lazy">전당포 서른여 곳이 간판을 맞댄 읍내 중심가. 간판마다 '친절 상담', '당일 대출', '가족 같은 이자'. 물건은 감정대에서 값이 매겨지고, 값이 모자라면 노동이 담보가 됩니다. 약관은 길고 글씨는 작습니다. 가장 큰 삼층 건물이 연합 수장의 '대왕전당'입니다.<i>자주 보이는 사람: 왕미령, 진서하, 백건우</i></dd>
-    <dt>사택촌</dt><dd><img class="pic" src="images/places/village.webp" alt="" width="800" height="400" loading="lazy">백야 아래 비탈의 옛 탄광 사택. 슬레이트 지붕 연립이 계단처럼 늘어섰고 칩 없는 사람들이 삽니다. 전기는 저녁에만 시간제로 들어옵니다. 공동 수도와 배급소 앞에서 소문이 돌고, 밤이면 평상에서 아코디언 소리가 납니다.<i>자주 보이는 사람: 봉춘삼</i></dd>
-    <dt>갱도 입구 '650갱'</dt><dd><img class="pic" src="images/places/mine.webp" alt="" width="800" height="400" loading="lazy">해발 650미터의 옛 갱구이자 갱도 조합의 정문. 옛 탈의실과 목욕탕이 본부와 식당이 되었고, 입구 칠판에 그날의 작업조와 '무재해 0일째'가 적혀 있습니다. 지상 사람은 앞마당까지만 들어오고, 안쪽은 조합원이 함께 가야 합니다.<i>자주 보이는 사람: 배순덕, 강무진, 탁이랑, 유한결</i></dd>
-    <dt>심부 갱도</dt><dd><img class="pic" src="images/places/deep.webp" alt="" width="800" height="400" loading="lazy">허락받은 사람만 내려갑니다. 허락 없이 내려간 사람은 조합 전체의 적이 됩니다. 안내해 드릴 내용이 없습니다.</dd>
-  </dl>
-</section>
-
 <section class="sheet" id="guide">
   <h2>이용 안내</h2>
 
@@ -514,8 +520,8 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
 </main>
 
 <footer>
-  <p>산 밖에도 이야기가 있습니다. <a href="https://quinnlee2001.github.io/">다른 이야기 보기</a></p>
-  <p>본 안내문은 가상의 이야기를 소개합니다. 실제 업체, 인물, 단체와 관계가 없습니다.</p>
+  <p>본 안내문은 가상의 이야기를 소개합니다. 실제 업체, 인물, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.</p>
+  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
 </footer>
 
 <script>
