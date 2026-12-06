@@ -116,7 +116,7 @@ body.gated{overflow:hidden}
 
 .form{border:2px solid var(--ink);padding:1.2rem 1.3rem;margin:1.2rem 0;background:#fbf7ea}
 .form h3{text-align:center;margin-bottom:.8rem}
-.form dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;row-gap:.3rem}
+.form dl{margin:0;display:grid;grid-template-columns:9.5em 1fr;column-gap:.6rem;row-gap:.3rem}
 .form dt{font-weight:700}
 .form dd{margin:0;border-bottom:1px solid var(--ink);color:var(--faded)}
 ol{padding-left:1.3rem;margin:0 0 1rem}
@@ -133,6 +133,47 @@ h2+h3,.rules+h3,.tips+h3{margin-top:1.6rem}
 
 .stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.6rem;font-family:"Black Han Sans",sans-serif;font-size:1.3rem;color:var(--paper);background:var(--lamp);border:3px solid var(--gold);text-decoration:none}
 .stamp[aria-disabled=true]{background:var(--faded);border-color:var(--faded)}
+
+header.hero{position:relative;max-width:72rem;margin:0 auto;min-height:min(92vh,760px);display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:2.4rem 1rem 1.4rem;background:#0b1430 url(images/hero.webp) center 28%/cover no-repeat;border-left:4px solid var(--gold);border-right:4px solid var(--gold)}
+header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,10,28,.35) 0%,rgba(6,10,28,0) 32%,rgba(6,10,28,0) 52%,rgba(39,7,13,.92) 100%);pointer-events:none}
+header.hero>*{position:relative}
+header.hero .greet{margin:0 auto;text-shadow:0 2px 6px #000}
+.stats{list-style:none;margin:1rem auto 0;padding:0;max-width:40rem;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--gold);background:rgba(18,8,5,.78)}
+.stats li{padding:.5rem .3rem;text-align:center;color:var(--paper);font-size:.85rem;line-height:1.3}
+.stats li+li{border-left:1px solid var(--gold)}
+.stats b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--lamp);text-shadow:0 0 6px rgba(229,57,31,.6)}
+nav .play a{color:var(--paper);background:var(--lamp);margin:.25rem 0 .25rem .4rem;padding:.35rem .9rem;border:2px solid var(--gold)}
+nav .play a:hover{color:var(--paper);background:#c32c15}
+
+.scene{display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover;border:2px solid var(--ink);margin:0 0 .8rem}
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0}
+.filter[hidden]{display:none}
+.filter button{font-family:"Black Han Sans",sans-serif;font-size:.98rem;padding:.3rem .8rem;color:var(--ink);background:#fbf7ea;border:2px solid var(--c,var(--ink));cursor:pointer}
+.filter button[aria-pressed=true]{color:var(--paper);background:var(--c,var(--ink))}
+.faction[hidden]{display:none}
+.photo{position:relative}
+.flipbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;background:rgba(18,8,5,.72);color:var(--paper)}
+.flipbar button{font:inherit;font-size:1.2rem;line-height:1;width:2.2rem;padding:.35rem 0;color:var(--paper);background:none;border:0;cursor:pointer}
+.flipbar button:hover{color:var(--gold)}
+.flipbar span{font-size:.8rem;font-weight:700}
+.person details{margin-top:.5rem;font-size:.9rem;line-height:1.6}
+.person summary{cursor:pointer;color:var(--c);font-weight:700}
+.person details p{margin:.3rem 0 0}
+@media (max-width:540px){
+  .person{grid-template-columns:120px 1fr}
+  .flipbar button{width:1.8rem}
+  .flipbar span{font-size:.72rem}
+  .stats b{font-size:1.5rem}
+  .stats li{font-size:.78rem}
+  nav a{padding:.4rem .5rem;font-size:.95rem}
+  nav .play a{margin:.15rem 0 .3rem .3rem;padding:.2rem .7rem}
+}
+.places dd .pic{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border:2px solid var(--ink);margin:.5rem 0 .7rem}
+.start{border:2px solid var(--ink);background:#fbf7ea;padding:1rem 1.2rem;margin:0 0 1.2rem}
+.start h3{margin-bottom:.4rem}
+.start p{margin:.3rem 0 0;font-size:.97rem}
+.ledger{margin:.8rem 0 0;padding:1rem 1.1rem;background:#120805;color:var(--paper);border:2px solid var(--gold);font-family:"Gowun Batang",serif;font-size:.9rem;line-height:1.7;white-space:pre-wrap;word-break:keep-all}
+.ledger-cap{margin:1rem 0 0;font-weight:700}
 footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem;opacity:.85}
 </style>
 </head>
@@ -157,9 +198,17 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
   <p>오늘도 정상 영업합니다 &nbsp;&nbsp;&nbsp;&nbsp; 멸망 40주년 기념, 전 좌석 정상 영업합니다 &nbsp;&nbsp;&nbsp;&nbsp; 과도한 낙담은 다른 손님께 불편을 드립니다 &nbsp;&nbsp;&nbsp;&nbsp; 대기 중 사망하신 고객님의 번호는 다음 분께 승계됩니다 &nbsp;&nbsp;&nbsp;&nbsp; 등록된 손님은 가족입니다</p>
 </div>
 
-<header>
+<header class="hero">
   <h1><img src="images/title-logo.webp" alt="세상은 망해도 백야는 영업 중" width="1196" height="483"></h1>
-  <p class="greet" id="greet">어서 오세요, 백야입니다. 산을 올라오시느라 고생 많으셨습니다. 등록 전에 아래 안내문을 읽어 주십시오.</p>
+  <div>
+    <p class="greet" id="greet">어서 오세요, 백야입니다. 산을 올라오시느라 고생 많으셨습니다. 등록 전에 아래 안내문을 읽어 주십시오.</p>
+    <ul class="stats" aria-label="숫자로 보는 백야">
+      <li><b>20</b>등장인물</li>
+      <li><b>4</b>집안</li>
+      <li><b>7</b>다니실 곳</li>
+      <li><b>10</b>결말</li>
+    </ul>
+  </div>
 </header>
 
 <nav aria-label="안내문 목차">
@@ -169,6 +218,7 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     <li><a href="#register">등록</a></li>
     <li><a href="#places">장소</a></li>
     <li><a href="#guide">이용 안내</a></li>
+    <li class="play"><a href="https://crack.wrtn.ai/detail/6b07ddc1c602ed0b2f11a31c" target="_blank" rel="noopener">크랙에서 플레이</a></li>
   </ul>
 </nav>
 
@@ -184,60 +234,73 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
 <section class="sheet" id="people">
   <h2>산에는 네 집안이 있습니다</h2>
   <p>한 집안을 도우면 다른 집안이 압니다. 소문은 하루면 산을 돕니다.</p>
-  <p class="legend">등장인물은 스무 명입니다. 집안마다 모아 적었습니다.</p>
+  <p class="legend">등장인물은 스무 명입니다. 집안마다 모아 적었습니다. 사진 아래 화살표로 표정을 넘겨 보실 수 있습니다.</p>
+  <div class="filter" role="group" aria-label="집안별로 보기" hidden>
+    <button type="button" data-f="all" aria-pressed="true">전체</button>
+    <button type="button" data-f="house" style="--c:var(--house)">하우스</button>
+    <button type="button" data-f="union" style="--c:var(--union)">갱도 조합</button>
+    <button type="button" data-f="pawn" style="--c:var(--pawn)">전당포 연합</button>
+    <button type="button" data-f="army" style="--c:var(--army)">동해안 연대</button>
+    <button type="button" data-f="free" style="--c:var(--faded)">어느 집안도 아닌</button>
+  </div>
 
-  <div class="faction" style="--c:var(--house)">
+  <div class="faction" data-f="house" style="--c:var(--house)">
+    <img class="scene" src="images/faction/house.webp" alt="" width="800" height="250" loading="lazy">
     <h3>하우스</h3>
     <p>백야의 경영진. 칩과 전기를 쥐고 있습니다. "하우스는 지지 않습니다."</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/people/ma.webp" alt="마경천" width="480" height="720" loading="lazy"></div><div><b>마경천</b><small>백야의 2대 주인, 47세</small><span>13층 위에서 내려오지 않습니다. 모든 것을 내기에 빗댑니다.</span><em class="say">"판을 깔아 준 사람한테 패를 보자고 하면 안 되지."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/seodoyun.webp" alt="서도윤" width="480" height="720" loading="lazy"></div><div><b>서도윤</b><small>플로어 매니저, 32세</small><span>정중하게 웃으며 숫자로 말합니다. 눈은 웃지 않습니다.</span><em class="say">"손님, 확률에는 감정이 없습니다. 저는 조금 있고요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/hanchaerin.webp" alt="한채린" width="480" height="720" loading="lazy"></div><div><b>한채린</b><small>에이스 딜러, 26세</small><span>말수가 적습니다. 농담인지 아닌지 알 수 없습니다.</span><em class="say">"패는 거짓말 안 해요. 사람이 하지."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/gutaehee.webp" alt="구태희" width="480" height="720" loading="lazy"></div><div><b>구태희</b><small>보안실장, 44세</small><span>짧게 묻고, 대답은 수첩에 적습니다. 규칙을 믿습니다.</span><em class="say">"몇 시에, 누구와, 왜. 순서대로 말씀하세요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/yunsera.webp" alt="윤세라" width="480" height="720" loading="lazy"></div><div><b>윤세라</b><small>VIP층 호스트, 38세</small><span>나긋하게 놀리고 칭찬합니다. 비밀을 사고팔며, 값은 다른 비밀로 받습니다.</span><em class="say">"어머, 그 얘긴 비싼데. 자기 얘기 하나 주면 깎아 줄게."</em></div></li>
+      <li class="person" data-k="ma"><div class="photo"><img src="images/people/ma.webp" alt="마경천" width="480" height="720" loading="lazy"></div><div><b>마경천</b><small>백야의 2대 주인, 47세</small><span>13층 위에서 내려오지 않습니다. 말에 내기 비유를 섞습니다.</span><em class="say">"판을 깔아 준 사람한테 패를 보자고 하면 안 되지."</em><details><summary>먼저 말을 거는 까닭</summary><p>아래층 일을 꾸밈없이 전해 줄 눈을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="seodoyun"><div class="photo"><img src="images/people/seodoyun.webp" alt="서도윤" width="480" height="720" loading="lazy"></div><div><b>서도윤</b><small>플로어 매니저, 32세</small><span>정중하게 웃으며 숫자로 말합니다. 눈은 웃지 않습니다.</span><em class="say">"손님, 확률에는 감정이 없습니다. 저는 조금 있고요."</em><details><summary>먼저 말을 거는 까닭</summary><p>하우스가 직접 못 하는 일을 맡길 바깥 사람을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="hanchaerin"><div class="photo"><img src="images/people/hanchaerin.webp" alt="한채린" width="480" height="720" loading="lazy"></div><div><b>한채린</b><small>에이스 딜러, 26세</small><span>말수가 적습니다. 농담인지 아닌지 알 수 없습니다.</span><em class="say">"패는 거짓말 안 해요. 사람이 하지."</em><details><summary>먼저 말을 거는 까닭</summary><p>하우스에 얼굴이 알려지지 않은 손이 필요합니다.</p></details></div></li>
+      <li class="person" data-k="gutaehee"><div class="photo"><img src="images/people/gutaehee.webp" alt="구태희" width="480" height="720" loading="lazy"></div><div><b>구태희</b><small>보안실장, 44세</small><span>짧게 묻고, 대답은 수첩에 적습니다. 규칙을 믿습니다.</span><em class="say">"몇 시에, 누구와, 왜. 순서대로 말씀하세요."</em><details><summary>먼저 말을 거는 까닭</summary><p>신규 등록자의 신원을 확인하고, 플로어에서 본 것을 진술받습니다.</p></details></div></li>
+      <li class="person" data-k="yunsera"><div class="photo"><img src="images/people/yunsera.webp" alt="윤세라" width="480" height="720" loading="lazy"></div><div><b>윤세라</b><small>VIP층 호스트, 38세</small><span>나긋하게 놀리고 칭찬합니다. 비밀을 사고팔며, 값은 다른 비밀로 받습니다.</span><em class="say">"어머, 그 얘긴 비싼데. 자기 얘기 하나 주면 깎아 줄게."</em><details><summary>먼저 말을 거는 까닭</summary><p>고객님이 바깥에서 가져온 새 이야기를 삽니다.</p></details></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--union)">
+  <div class="faction" data-f="union" style="--c:var(--union)">
+    <img class="scene" src="images/faction/union.webp" alt="" width="800" height="250" loading="lazy">
     <h3>갱도 조합</h3>
     <p>전쟁 때 굴로 들어간 광부들의 후손. 지상 사람을 '윗것들'이라 부릅니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/people/baesundeok.webp" alt="배순덕" width="480" height="720" loading="lazy"></div><div><b>배순덕</b><small>조합장, 41세</small><span>느긋하고 품이 넓습니다. 굴은 무너질 때 미리 운다고 합니다.</span><em class="say">"굴은 거짓말을 안 해. 무너질 땐 미리 운다니."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/kangmujin.webp" alt="강무진" width="480" height="720" loading="lazy"></div><div><b>강무진</b><small>발파공, 24세</small><span>까칠합니다. 돌려 말하지 않습니다.</span><em class="say">"윗것들은 불만 켜지면 다 제 건 줄 알지."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/takirang.webp" alt="탁이랑" width="480" height="720" loading="lazy"></div><div><b>탁이랑</b><small>갱도 의사, 30세</small><span>잔소리가 많습니다. 참는 건 치료가 아니라고 합니다.</span><em class="say">"아프면 아프다고 해. 참는 건 치료가 아니야."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/songgicheol.webp" alt="송기철" width="480" height="720" loading="lazy"></div><div><b>송기철</b><small>굴진 반장, 47세</small><span>목소리가 쉬었고, 화가 나 있습니다. 사람들이 그 말을 듣습니다.</span><em class="say">"불은 누가 캤나? 우리가 캤지. 그럼 누구 건가?"</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/yuhangyeol.webp" alt="유한결" width="480" height="720" loading="lazy"></div><div><b>유한결</b><small>측량사, 22세</small><span>밝고 질문이 많습니다. 갱도 지도를 전부 외웁니다.</span><em class="say">"위에는 진짜 창문이 있어요? 밤에도 밖이 보여? …죄송해요, 하나만 더요."</em></div></li>
+      <li class="person" data-k="baesundeok"><div class="photo"><img src="images/people/baesundeok.webp" alt="배순덕" width="480" height="720" loading="lazy"></div><div><b>배순덕</b><small>조합장, 41세</small><span>느긋하고 품이 넓습니다. 굴은 무너질 때 미리 운다고 합니다.</span><em class="say">"굴은 거짓말을 안 해. 무너질 땐 미리 운다니."</em><details><summary>먼저 말을 거는 까닭</summary><p>어느 집안에도 속하지 않은 바깥 사람의 눈을 빌리려 합니다.</p></details></div></li>
+      <li class="person" data-k="kangmujin"><div class="photo"><img src="images/people/kangmujin.webp" alt="강무진" width="480" height="720" loading="lazy"></div><div><b>강무진</b><small>발파공, 24세</small><span>까칠합니다. 돌려 말하지 않습니다.</span><em class="say">"윗것들은 불만 켜지면 다 제 건 줄 알지."</em><details><summary>먼저 말을 거는 까닭</summary><p>고객님이 쓸 만한 윗것인지 시험합니다.</p></details></div></li>
+      <li class="person" data-k="takirang"><div class="photo"><img src="images/people/takirang.webp" alt="탁이랑" width="480" height="720" loading="lazy"></div><div><b>탁이랑</b><small>갱도 의사, 30세</small><span>잔소리가 많습니다. 참는 건 치료가 아니라고 합니다.</span><em class="say">"아프면 아프다고 해. 참는 건 치료가 아니야."</em><details><summary>먼저 말을 거는 까닭</summary><p>지상의 약을 구해 올 손을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="songgicheol"><div class="photo"><img src="images/people/songgicheol.webp" alt="송기철" width="480" height="720" loading="lazy"></div><div><b>송기철</b><small>굴진 반장, 47세</small><span>목소리가 쉬었고, 화가 나 있습니다. 사람들이 그 말을 듣습니다.</span><em class="say">"불은 누가 캤나? 우리가 캤지. 그럼 누구 건가?"</em><details><summary>먼저 말을 거는 까닭</summary><p>윗것들의 사정을 아는 바깥 손을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="yuhangyeol"><div class="photo"><img src="images/people/yuhangyeol.webp" alt="유한결" width="480" height="720" loading="lazy"></div><div><b>유한결</b><small>측량사, 22세</small><span>밝고 질문이 많습니다. 갱도 지도를 전부 외웁니다.</span><em class="say">"위에는 진짜 창문이 있어요? 밤에도 밖이 보여? …죄송해요, 하나만 더요."</em><details><summary>먼저 말을 거는 까닭</summary><p>지상 이야기를 들려주거나 플로어에 데려가 줄 사람을 찾습니다.</p></details></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--pawn)">
+  <div class="faction" data-f="pawn" style="--c:var(--pawn)">
+    <img class="scene" src="images/faction/pawn.webp" alt="" width="800" height="250" loading="lazy">
     <h3>전당포 연합</h3>
     <p>읍내 전당포 서른여 곳. 물건도, 노동도, 사람도 담보로 받습니다. 가족 같은 이자.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/people/wang.webp" alt="왕미령" width="480" height="720" loading="lazy"></div><div><b>왕미령</b><small>연합의 수장, 42세</small><span>다정하게 조입니다. 손님을 식구라고 부릅니다.</span><em class="say">"이자는 잠을 안 자요, 손님."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/jinseoha.webp" alt="진서하" width="480" height="720" loading="lazy"></div><div><b>진서하</b><small>감정사, 28세</small><span>무엇이든 값으로 환산합니다. 입이 맵습니다.</span><em class="say">"그건 칩 서른 개. 당신 한숨은 값이 안 나가요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/baekgeonwoo.webp" alt="백건우" width="480" height="720" loading="lazy"></div><div><b>백건우</b><small>회수꾼, 33세</small><span>무뚝뚝합니다. 사과가 입버릇입니다.</span><em class="say">"미안합니다. 일이라서."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/ophildu.webp" alt="오필두" width="480" height="720" loading="lazy"></div><div><b>오필두</b><small>읍내 세공사, 40세</small><span>말을 더듬고 자주 사과합니다. 솜씨는 천재적이고 겁은 그보다 많습니다.</span><em class="say">"그, 그게, 금방 돼요. 아, 아니, 금방은 아니고요… 조금만 기다려 주시면요."</em></div></li>
+      <li class="person" data-k="wang"><div class="photo"><img src="images/people/wang.webp" alt="왕미령" width="480" height="720" loading="lazy"></div><div><b>왕미령</b><small>연합의 수장, 42세</small><span>다정하게 조입니다. 손님을 식구라고 부릅니다.</span><em class="say">"이자는 잠을 안 자요, 손님."</em><details><summary>먼저 말을 거는 까닭</summary><p>고객님의 빚, 아니면 담보로 잡을 만한 쓸모를 봅니다.</p></details></div></li>
+      <li class="person" data-k="jinseoha"><div class="photo"><img src="images/people/jinseoha.webp" alt="진서하" width="480" height="720" loading="lazy"></div><div><b>진서하</b><small>감정사, 28세</small><span>값으로 따지길 좋아합니다. 입이 맵습니다.</span><em class="say">"그건 칩 서른 개. 당신 한숨은 값이 안 나가요."</em><details><summary>먼저 말을 거는 까닭</summary><p>연합 장부에 안 적히는 부업을 같이 할 사람을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="baekgeonwoo"><div class="photo"><img src="images/people/baekgeonwoo.webp" alt="백건우" width="480" height="720" loading="lazy"></div><div><b>백건우</b><small>회수꾼, 33세</small><span>무뚝뚝합니다. 말끝에 가끔 사과합니다.</span><em class="say">"미안합니다. 일이라서."</em><details><summary>먼저 말을 거는 까닭</summary><p>고객님이나 고객님 지인의 빚을 받으러 옵니다.</p></details></div></li>
+      <li class="person" data-k="ophildu"><div class="photo"><img src="images/people/ophildu.webp" alt="오필두" width="480" height="720" loading="lazy"></div><div><b>오필두</b><small>읍내 세공사, 40세</small><span>말을 더듬고 자주 사과합니다. 솜씨는 천재적이고 겁은 그보다 많습니다.</span><em class="say">"그, 그게, 금방 돼요. 아, 아니, 금방은 아니고요… 조금만 기다려 주시면요."</em><details><summary>먼저 말을 거는 까닭</summary><p>재료를 구해 줄 손을 찾습니다.</p></details></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--army)">
+  <div class="faction" data-f="army" style="--c:var(--army)">
+    <img class="scene" src="images/faction/army.webp" alt="" width="800" height="250" loading="lazy">
     <h3>동해안 연대</h3>
     <p>해안에서 버틴 군인들. 규율과 총은 있고, 밥과 전기가 없습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/people/kwakjeongho.webp" alt="곽정호" width="480" height="720" loading="lazy"></div><div><b>곽정호</b><small>연대장, 45세</small><span>반문을 싫어합니다. 내륙으로 들어올 명분을 찾습니다.</span><em class="say">"굶는 병사 앞에서 원칙을 설명해 봐."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/chaeunseok.webp" alt="차은석" width="480" height="720" loading="lazy"></div><div><b>차은석</b><small>연락장교, 34세</small><span>빈틈이 없습니다. 보고서는 본인이 씁니다.</span><em class="say">"명령은 명령입니다. 다만 보고서는 제가 씁니다."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/mingaon.webp" alt="민가온" width="480" height="720" loading="lazy"></div><div><b>민가온</b><small>저격수, 27세</small><span>털털합니다. 밥은 먹었냐고 묻습니다.</span><em class="say">"세 명. 왼쪽이 다리를 접니다. 그쪽은 밥은 먹었어요?"</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/namjiwoo.webp" alt="남지우" width="480" height="720" loading="lazy"></div><div><b>남지우</b><small>통신병, 23세</small><span>머리가 짧고 경계심이 많습니다. 요즘 부대에서 보이지 않습니다.</span><em class="say">"누가 보냈어. 아니면 됐어. 문 닫고 가."</em></div></li>
+      <li class="person" data-k="kwakjeongho"><div class="photo"><img src="images/people/kwakjeongho.webp" alt="곽정호" width="480" height="720" loading="lazy"></div><div><b>곽정호</b><small>연대장, 45세</small><span>반문을 싫어합니다. 내륙으로 들어올 명분을 찾습니다.</span><em class="say">"굶는 병사 앞에서 원칙을 설명해 봐."</em><details><summary>먼저 말을 거는 까닭</summary><p>내륙의 식량과 길을 아는 사람을 찾습니다.</p></details></div></li>
+      <li class="person" data-k="chaeunseok"><div class="photo"><img src="images/people/chaeunseok.webp" alt="차은석" width="480" height="720" loading="lazy"></div><div><b>차은석</b><small>연락장교, 34세</small><span>빈틈이 없습니다. 보고서는 본인이 씁니다.</span><em class="say">"명령은 명령입니다. 다만 보고서는 제가 씁니다."</em><details><summary>먼저 말을 거는 까닭</summary><p>산 안쪽을 아는 민간인 협조자를 찾습니다.</p></details></div></li>
+      <li class="person" data-k="mingaon"><div class="photo"><img src="images/people/mingaon.webp" alt="민가온" width="480" height="720" loading="lazy"></div><div><b>민가온</b><small>저격수, 27세</small><span>털털합니다. 밥은 먹었냐고 묻습니다.</span><em class="say">"세 명. 왼쪽이 다리를 접니다. 그쪽은 밥은 먹었어요?"</em><details><summary>먼저 말을 거는 까닭</summary><p>군복을 안 입은 심부름꾼이 필요합니다.</p></details></div></li>
+      <li class="person" data-k="namjiwoo"><div class="photo"><img src="images/people/namjiwoo.webp" alt="남지우" width="480" height="720" loading="lazy"></div><div><b>남지우</b><small>통신병, 23세</small><span>머리가 짧고 경계심이 많습니다. 요즘 부대에서 보이지 않습니다.</span><em class="say">"누가 보냈어. 아니면 됐어. 문 닫고 가."</em><details><summary>먼저 말을 거는 까닭</summary><p>바깥 소식을 궁금해합니다.</p></details></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--faded)">
+  <div class="faction" data-f="free" style="--c:var(--faded)">
+    <img class="scene" src="images/faction/free.webp" alt="" width="800" height="250" loading="lazy">
     <h3>어느 집안도 아닌 사람들</h3>
     <p>네 집안 사이를 오가며 먹고삽니다. 그래서 아는 것이 많습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/people/bongchunsam.webp" alt="봉춘삼" width="480" height="720" loading="lazy"></div><div><b>봉춘삼</b><small>떠돌이 악사, 48세</small><span>어디서나 연주하고 어디서나 듣습니다. 소문은 술 한 잔 값입니다.</span><em class="say">"소문? 있지. '고갯마루 불빛은 누굴 기다리나' 하는 거. 한 잔이면 2절도 나와."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/people/seolhae.webp" alt="설해" width="480" height="720" loading="lazy"></div><div><b>설해</b><small>길 안내인, 41세</small><span>값은 선불입니다. 검문소가 모르는 길을 압니다.</span><em class="say">"샛길은 세 시간, 값은 선불. 중간에 무르면 반만 돌려줘. 반은 내 다리 값이야."</em></div></li>
+      <li class="person" data-k="bongchunsam"><div class="photo"><img src="images/people/bongchunsam.webp" alt="봉춘삼" width="480" height="720" loading="lazy"></div><div><b>봉춘삼</b><small>떠돌이 악사, 48세</small><span>어디서나 연주하고 어디서나 듣습니다. 소문은 술 한 잔 값입니다.</span><em class="say">"소문? 있지. '고갯마루 불빛은 누굴 기다리나' 하는 거. 한 잔이면 2절도 나와."</em><details><summary>먼저 말을 거는 까닭</summary><p>소문을 살 손님과 새 노랫거리를 찾습니다.</p></details></div></li>
+      <li class="person" data-k="seolhae"><div class="photo"><img src="images/people/seolhae.webp" alt="설해" width="480" height="720" loading="lazy"></div><div><b>설해</b><small>길 안내인, 41세</small><span>값은 선불입니다. 검문소가 모르는 길을 압니다.</span><em class="say">"샛길은 세 시간, 값은 선불. 중간에 무르면 반만 돌려줘. 반은 내 다리 값이야."</em><details><summary>먼저 말을 거는 까닭</summary><p>산을 넘겨 달라는 손님과 산 밖으로 보낼 짐을 찾습니다.</p></details></div></li>
     </ul>
   </div>
 
@@ -246,6 +309,12 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
 
 <section class="sheet" id="register">
   <h2>등록하는 법</h2>
+  <div class="start">
+    <h3>시작 설정: 신분 등록소</h3>
+    <p>시작 설정은 하나, '신분 등록소'입니다. 해 질 무렵, 백야 정문 옆 등록소 3번 창구에서 신청서를 받는 데서 시작합니다.</p>
+    <p>첫 화면의 신청서를 한 번에 채워 보내면 그 내용이 고객님의 설정이 됩니다. 빈칸은 '미기재'로 남습니다.</p>
+    <p>등록이 끝나면 임시 등록증과 신규 고객 환영 칩을 받고, 등장인물 한 명이 볼일을 들고 먼저 말을 겁니다. 만나고 싶은 사람이 있으면 방문 목적에 이름을 적어 주세요.</p>
+  </div>
   <ol>
     <li>신분 등록소 3번 창구에서 신청서를 받습니다.</li>
     <li>신규인지 갱신인지 고릅니다. 신규는 산 밖에서 막 올라온 외지인, 갱신은 이 산에서 살아온 사람입니다.</li>
@@ -255,9 +324,8 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     <h3>백야 신분 등록 신청서</h3>
     <dl>
       <dt>구분</dt><dd>신규 / 갱신</dd>
-      <dt>성명·나이</dt><dd>성인만 등록 가능 (규정 제1조)</dd>
-      <dt>출신지</dt><dd>예: 동해안</dd>
-      <dt>특기</dt><dd>예: 자물쇠 따기. 해당 없음 가능</dd>
+      <dt>성명·나이·성별·출신지</dt><dd>성인만 등록 가능 (규정 제1조)</dd>
+      <dt>기술·특기·소지 도구</dt><dd>예: 자물쇠 따기 / 철사 한 줄, 손전등</dd>
       <dt>현재 채무</dt><dd>없으면 '아직 없음'</dd>
       <dt>방문 목적</dt><dd>예: 사람을 찾으러</dd>
     </dl>
@@ -288,13 +356,13 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     <button type="button" class="lv under" style="--w:100%;--c:#120805"><small>지하</small>심부 갱도</button>
   </div>
   <dl class="places" aria-live="polite">
-    <dt>VIP층 (13층)</dt><dd>초대장이 있어야 올라갑니다. 판돈의 단위가 다릅니다. 그 위층은 안내해 드리지 않습니다.<i>자주 보이는 사람: 윤세라, 마경천의 쪽지</i></dd>
-    <dt>백야 플로어</dt><dd>테이블과 슬롯, 식당, 창구가 있는 영업장. 처음 발을 딛는 곳입니다.<i>자주 보이는 사람: 서도윤, 한채린, 구태희</i></dd>
-    <dt>두문동재 검문소</dt><dd>동해안 연대가 고갯길에 세운 검문소. 산을 드나들려면 지나야 합니다.<i>자주 보이는 사람: 곽정호, 차은석, 민가온</i></dd>
-    <dt>전당포 골목 (사북 읍내)</dt><dd>전당포 서른여 곳이 늘어선 골목. 칩이 떨어진 손님이 내려오는 곳입니다.<i>자주 보이는 사람: 왕미령, 진서하, 백건우</i></dd>
-    <dt>사택촌</dt><dd>산 아래 옛 광부 사택. 전기가 시간제로 들어옵니다. 불이 꺼진 시간에 소문이 돕니다.<i>자주 보이는 사람: 봉춘삼</i></dd>
-    <dt>갱도 입구 '650갱'</dt><dd>해발 650미터의 옛 갱구이자 갱도 조합의 정문. 본부와 식당이 안쪽에 있습니다.<i>자주 보이는 사람: 배순덕, 강무진, 탁이랑, 유한결</i></dd>
-    <dt>심부 갱도</dt><dd>허락받은 사람만 내려갑니다. 안내해 드릴 내용이 없습니다.</dd>
+    <dt>VIP층 (13층)</dt><dd><img class="pic" src="images/places/vip.webp" alt="" width="800" height="450" loading="lazy">초대장이 있어야 올라갑니다. 판돈의 단위가 다릅니다. 그 위층은 안내해 드리지 않습니다.<i>자주 보이는 사람: 윤세라, 마경천의 쪽지</i></dd>
+    <dt>백야 플로어</dt><dd><img class="pic" src="images/places/floor.webp" alt="" width="800" height="450" loading="lazy">테이블과 슬롯, 식당, 창구가 있는 영업장. 처음 발을 딛는 곳입니다.<i>자주 보이는 사람: 서도윤, 한채린, 구태희</i></dd>
+    <dt>두문동재 검문소</dt><dd><img class="pic" src="images/places/gate.webp" alt="" width="800" height="450" loading="lazy">동해안 연대가 고갯길에 세운 검문소. 산을 드나들려면 지나야 합니다.<i>자주 보이는 사람: 곽정호, 차은석, 민가온</i></dd>
+    <dt>전당포 골목 (사북 읍내)</dt><dd><img class="pic" src="images/places/alley.webp" alt="" width="800" height="450" loading="lazy">전당포 서른여 곳이 늘어선 골목. 칩이 떨어진 손님이 내려오는 곳입니다.<i>자주 보이는 사람: 왕미령, 진서하, 백건우</i></dd>
+    <dt>사택촌</dt><dd><img class="pic" src="images/places/village.webp" alt="" width="800" height="450" loading="lazy">산 아래 옛 광부 사택. 전기가 시간제로 들어옵니다. 불이 꺼진 시간에 소문이 돕니다.<i>자주 보이는 사람: 봉춘삼</i></dd>
+    <dt>갱도 입구 '650갱'</dt><dd><img class="pic" src="images/places/mine.webp" alt="" width="800" height="450" loading="lazy">해발 650미터의 옛 갱구이자 갱도 조합의 정문. 본부와 식당이 안쪽에 있습니다.<i>자주 보이는 사람: 배순덕, 강무진, 탁이랑, 유한결</i></dd>
+    <dt>심부 갱도</dt><dd><img class="pic" src="images/places/deep.webp" alt="" width="800" height="450" loading="lazy">허락받은 사람만 내려갑니다. 안내해 드릴 내용이 없습니다.</dd>
   </dl>
 </section>
 
@@ -310,7 +378,22 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
   </dl>
 
   <h3 class="sub">기록 칸</h3>
-  <p>응답마다 끝에 기록 칸이 붙습니다. 그 자리의 방송 한 줄, 지금 있는 곳과 날짜, 동행, 소지품, 할 일이 적힙니다. 숫자는 적히지 않습니다.</p>
+  <p>응답마다 끝에 기록 칸이 붙습니다. 맨 윗줄에 며칠째인지, 몇 턴째인지, 몇 시 몇 분인지, 지금 있는 곳이 적힙니다. 그 아래로 방송 한 줄, 신분, 소지품, 몸 상태, 숫자 줄(칩, 빚, 체력, 네 집안의 평판), 동행, 인연, 할 일, 상황이 이어집니다. 숫자는 이 줄에서 셈하고, 결말도 이 줄을 봅니다.</p>
+  <p class="ledger-cap">첫 장의 기록 칸</p>
+  <pre class="ledger">[1일째｜0턴｜18:40｜신분 등록소]
+━
+[방송]: 등록을 마치신 고객님은 가족입니다. 가족 할인은 없습니다.
+[신분]: (신청서 작성 전)
+[소지]: 번호표｜등록 신청서
+[몸]: 멀쩡
+[스탯]: 칩 0｜빚 0｜체력 100｜하우스 0｜조합 0｜연합 0｜연대 0
+[동행]: 없음
+━
+[인연]
+▸ 염미숙·〈'3번 창구 다음 분'·😐〉：하우스
+━
+[할 일]: ▸신청서 작성
+[상황]: "3번 창구 앞. 신청서를 받았다."</pre>
 
   <h3 class="sub">단축어</h3>
   <dl class="rules">
@@ -319,6 +402,7 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     <dt>소문</dt><dd>지금 산에 도는 소문 세 가지를 듣습니다. 하나는 틀렸습니다.</dd>
     <dt>다음날로</dt><dd>하룻밤을 넘깁니다. 이자가 붙고, 산은 하루만큼 움직입니다.</dd>
     <dt>장부</dt><dd>창구에서 본인의 등록 기록과 각 집안의 메모를 조회합니다.</dd>
+    <dt>쉬어가기</dt><dd>두세 응답 동안 새 사건 없이 한숨 돌립니다. 밥을 먹고, 플로어를 구경하고, 곁의 사람과 사담을 나눕니다.</dd>
   </dl>
 
   <h3 class="sub">알아 두실 것</h3>
@@ -365,6 +449,29 @@ footer{text-align:center;color:var(--paper);padding:0 1rem 3rem;font-size:.92rem
     var pick=function(i){for(var k=0;k<lv.length;k++){var on=k===i;lv[k].setAttribute('aria-pressed',on?'true':'false');dts[k].classList.toggle('on',on);dds[k].classList.toggle('on',on);}};
     for(var i=0;i<lv.length;i++){(function(i){lv[i].addEventListener('click',function(){pick(i);});})(i);}
     pick(1);
+  }
+
+  var EM=[['','기본'],['smile','미소'],['laugh','웃음'],['tender','다정'],['shy','부끄럼'],['puzzled','의문'],['flustered','당황'],['wary','경계'],['jealous','질투'],['scorn','경멸'],['angry','분노'],['sad','슬픔'],['cry','울음'],['afraid','두려움'],['pain','고통'],['sleepy','졸림']];
+  var ps=document.querySelectorAll('.person[data-k]');
+  for(var j=0;j<ps.length;j++){(function(li){
+    var k=li.getAttribute('data-k'),ph=li.querySelector('.photo'),img=ph.querySelector('img'),orig=img.getAttribute('src'),nm=img.getAttribute('alt'),at=0;
+    var bar=document.createElement('div');bar.className='flipbar';
+    bar.innerHTML='<button type="button" aria-label="'+nm+' 이전 표정">‹</button><span aria-live="polite">기본</span><button type="button" aria-label="'+nm+' 다음 표정">›</button>';
+    var lab=bar.querySelector('span'),bt=bar.querySelectorAll('button');
+    var show=function(i){at=(i+EM.length)%EM.length;img.src=at?'images/emo/'+k+'/'+EM[at][0]+'.webp':orig;img.alt=at?nm+', '+EM[at][1]:nm;lab.textContent=EM[at][1];};
+    bt[0].addEventListener('click',function(){show(at-1);});
+    bt[1].addEventListener('click',function(){show(at+1);});
+    ph.appendChild(bar);
+  })(ps[j]);}
+
+  var fb=document.querySelector('.filter');
+  if(fb){
+    var fbs=fb.querySelectorAll('button'),fs=document.querySelectorAll('.faction[data-f]');fb.hidden=false;
+    for(var q=0;q<fbs.length;q++){fbs[q].addEventListener('click',function(){
+      var f=this.getAttribute('data-f');
+      for(var r=0;r<fbs.length;r++){fbs[r].setAttribute('aria-pressed',fbs[r]===this?'true':'false');}
+      for(var r2=0;r2<fs.length;r2++){fs[r2].hidden=!(f==='all'||fs[r2].getAttribute('data-f')===f);}
+    });}
   }
 })();
 </script>
