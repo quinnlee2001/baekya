@@ -1,0 +1,40 @@
+/* 백야 RE 사이트의 작품 꼴(제작가이드 8-5 '작품마다의 꼴'). 공통 crack-site.css 다음에 assets/theme.css 로 부른다.
+   세계: 멸망 뒤 산꼭대기 카지노. 짙은 와인 바탕에 금박 테, 테이블 펠트 초록을 둘째 강조로 쓴다.
+   칩 모양의 꼬리표, 카드 무늬(♠ ♦) 절 머리, 칩 교환권과 영수증 꼴의 안내 상자, 아주 옅은 펠트 결.
+   2026-12-09 백야 RE 챗. 대비: 본문 #f2e9d8/#150a0d 16:1, 흐린 글 #bfae97 8.6:1, 초록 #5fbf8f 8.2:1, 영수증 글 #2a1a12/#efe5cf 13:1. */
+:root{
+  --bg:#150a0d; --panel:#22100f; --panel2:#2d1519; --line:rgba(217,164,65,.22);
+  --text:#f2e9d8; --muted:#bfae97; --accent:#d9a441; --accent-ink:#1a1206; --accent2:#5fbf8f;
+  --font-head:"Black Han Sans","Noto Sans KR",sans-serif;
+  --font-label:"IBM Plex Mono",ui-monospace,monospace; --label-track:.14em;
+  --radius:6px; --btn-radius:999px; --chip-radius:999px;
+  --frame:3px double rgba(217,164,65,.6);
+  --head-mark:"♠ ";
+  --felt:#163a2b;
+  --bg-art:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(95,191,143,.07),transparent 70%),
+           repeating-linear-gradient(45deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+           repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px);
+}
+/* 금박 줄: 머리 띠 아래와 절 사이 */
+.topbar{border-bottom:1px solid rgba(217,164,65,.45)}
+.sec-head .idx::before{content:"♦ ";color:#e0675a}
+.sec-head h2::before{font-size:.8em;vertical-align:.08em}
+/* 칩: 누른 거르기와 성격 칩은 카지노 칩처럼 점선 안테 */
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 5px rgba(26,18,6,.55)}
+.filters button[aria-pressed="true"] b{color:var(--accent-ink)}
+.pm .chips span{border:2px dashed rgba(217,164,65,.55);background:var(--panel)}
+.tag{border-style:dashed}
+/* 인물 카드: 금박 테 안쪽 모서리에 카드 무늬 */
+.pcard .ph::after{content:"♠";position:absolute;left:8px;top:4px;font-size:.9rem;color:rgba(242,233,216,.75);text-shadow:0 1px 2px #000;pointer-events:none}
+/* 이용 안내: 숫자 상자는 칩 교환권(왼쪽 절취선), 신청서는 영수증 종이 */
+.stat{border-left:2px dashed rgba(217,164,65,.45);background:linear-gradient(90deg,rgba(217,164,65,.05),transparent 40%),var(--panel)}
+.form{background:#efe5cf;color:#2a1a12;border:none;border-radius:2px;border-top:3px dashed #b3956a;border-bottom:3px dashed #b3956a;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.form h4{color:#7a1e22}
+.form dt{color:#5e4838;font-family:var(--font-label);font-size:.82rem}
+.form dd{color:#2a1a12}
+.code{background:#0d0608;border:1px dashed rgba(217,164,65,.35)}
+/* 인연 사다리: 칩 더미 */
+.ladder li{border:2px dashed rgba(217,164,65,.35);border-radius:14px}
+/* 마지막 입장: 테이블 펠트 */
+.enter{background:radial-gradient(ellipse at 50% 40%,#1d4a37,var(--felt) 70%);border-top:var(--frame);border-bottom:var(--frame)}
+.enter p{color:#d7cdb9}
